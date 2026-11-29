@@ -1,0 +1,54 @@
+Title: causality and correlation
+Slug: causality-and-correlation
+Description: we often treat correlations as causes, from school marksheets to stories of success. the numbers are real, but the stories we build around them might not be.
+
+we often deduce causality from multiple pieces of correlation. the best example, perhaps, is the Indian school education system.
+
+a mere certificate, which is supposed to represent competence in subjects bounded by a predefined syllabus, becomes associated with the possibility of successful outcomes for the student in question. this association exists because good numbers on a sheet are assumed to have come from a mind that excelled at answering the questions presented to it. and that isn't entirely unreasonable. scoring well requires practice, patience, discipline and several other qualities that are valuable in themselves.
+
+but these sheets don't account for real-world conditions, even in a fair examination system. and they certainly don't account for the biases deeply ingrained in society.
+
+in the real world, for most of the part, it is people working together who drive an outcome. it is difficult for someone with excellent technical skills but unsuitable interpersonal skills to fit in. the latter might contribute to bias, sometimes fairly and sometimes unfairly. after all, the ability to work with people is a skill in itself, but our judgement of that ability is hardly ever free from prejudice.
+
+and then there is luck.
+
+a student might have worked equally hard but fallen ill on the day of an examination. someone else might have encountered a particularly favourable set of questions. two equally competent individuals might enter the job market at entirely different economic conditions. one might meet the right person at the right time, while the other might spend years waiting for an opportunity that never quite arrives.
+
+we acknowledge these things individually, but rarely account for them when evaluating outcomes.
+
+perhaps this is where our understanding of causality begins to fail us.
+
+consider what happens when we observe a group of successful people. we look for common characteristics. they went to good colleges, scored well, had impressive academic records, worked at reputed organisations and demonstrated certain personality traits. eventually, we start treating these characteristics as a recipe for success.
+
+but there is a fundamental problem with this approach.
+
+we are looking at people who have already succeeded. we are observing the characteristics they possess and attempting to establish which of those characteristics contributed to their success. we rarely pay equal attention to people who possessed the same characteristics but didn't achieve similar outcomes.
+
+this is a form of survivorship bias. the people who made it become our reference points, while those who followed a similar path but didn't make it quietly disappear from the narrative.
+
+and so, a correlation starts acquiring the authority of causation.
+
+a prestigious college becomes evidence of intelligence. a high-paying job becomes evidence of competence. a successful entrepreneur becomes evidence of exceptional decision-making. we construct narratives around these outcomes, often attributing them to qualities that may have contributed to them but cannot independently explain them.
+
+this doesn't mean these indicators are meaningless. academic performance does tell us something. experience does tell us something. a track record of delivering results does tell us something.
+
+the mistake is assuming that an indicator captures the entirety of what it attempts to measure.
+
+perhaps the more important question is not whether a particular characteristic correlates with success, but how much of the outcome it explains, under what circumstances, and what other variables are at play.
+
+there is also a rather uncomfortable consequence to this way of thinking. once we start treating indicators as causes, we begin judging people by their outcomes rather than by the circumstances and decisions that produced them.
+
+someone who didn't get into a prestigious university is assumed to be less capable. someone who hasn't progressed professionally is assumed to lack ambition. someone who failed at a venture is assumed to have made poor decisions.
+
+we conveniently forget that we are looking at the final outcome of a process involving several variables, many of which were never under that person's control.
+
+I suppose this is not an argument against measuring things. we need measurements, standards and indicators. they help us make decisions in a world where understanding every individual in their entirety is practically impossible.
+
+but perhaps we should be more cautious about the conclusions we draw from them.
+
+a correlation can be a useful starting point for understanding something. repeated correlations can strengthen a hypothesis. but neither automatically establishes causality.
+
+and sometimes, the most important variables are precisely the ones we haven't thought to measure.
+
+we have become very good at measuring outcomes, and perhaps a little too comfortable explaining them. the numbers are real, the correlations are real, but the stories we construct around them might not be.
+
