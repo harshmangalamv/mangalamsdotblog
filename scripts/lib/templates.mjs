@@ -75,10 +75,12 @@ export function layout(site, page) {
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="site-name" href="/"${homeAria}>${MARK}<span>${e(site.title)}</span></a>
-    <nav aria-label="Site"><ul>${nav}</ul></nav>
-  </header>
+  <div class="masthead">
+    <header class="site-header">
+      <a class="site-name" href="/"${homeAria}>${MARK}<span>${e(site.title)}</span></a>
+      <nav aria-label="Site"><ul>${nav}</ul></nav>
+    </header>
+  </div>
   <div class="frame">
     <main id="main">
 ${body}
@@ -136,7 +138,7 @@ export function postBody(post, { older, newer }) {
   const links = cell(older, "older", "Older", "prev") + cell(newer, "newer", "Newer", "next");
   const nav = links ? `\n<nav class="post-nav" aria-label="More essays">${links}</nav>` : "";
 
-  return `${draft}<article class="post">
+  return `${draft}<article class="post essay">
   <header class="post-header">
     <h1>${e(post.title)}</h1>
     <p class="meta"><time datetime="${e(post.date)}">${e(formatDateLong(post.date))}</time>${readingTime(post)}</p>${seriesNote(post)}

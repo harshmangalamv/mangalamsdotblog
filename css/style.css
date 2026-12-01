@@ -19,6 +19,10 @@
     --link-line: #a9abd6;
     --selection: #f3dfb6;
     --code-bg: #e1deec;
+    --title: #a8262b;         /* sindoor red: essay titles */
+    --band: #22245a;          /* the masthead: deep neel */
+    --band-ink: #ffffff;      /* the site name on the band */
+    --band-muted: #c7c5e6;    /* menu links on the band */
 
     /* Type: the best reading serif each platform already has */
     --serif: Charter, "Bitstream Charter", "Sitka Text", "Iowan Old Style", Cambria, Georgia, serif;
@@ -42,6 +46,10 @@
         --link-line: #6b5a3b;
         --selection: #4a3c22;
         --code-bg: #1f1e3a;
+        --title: #f2846f;
+        --band: #0c0c1d;
+        --band-ink: #ffffff;
+        --band-muted: #a9a6c8;
     }
 }
 
@@ -238,13 +246,19 @@ main {
     border-radius: 2px;
 }
 
+/* The masthead: a full-width band of deep neel, so the site name can be white. */
+.masthead {
+    margin-bottom: 3.25rem;
+    background: var(--band);
+}
+
 .site-header {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: 0.5rem 1.5rem;
-    padding-block: 2.25rem 3.5rem;
+    padding-block: 1.75rem;
 }
 
 /* The wordmark: the first thing seen, but always smaller than an essay title
@@ -253,7 +267,7 @@ main {
     display: inline-flex;
     align-items: baseline;
     gap: 0.45em;
-    color: var(--ink);
+    color: var(--band-ink);
     font-size: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem);
     font-weight: 400;
     line-height: 1.1;
@@ -262,7 +276,14 @@ main {
 }
 
 .site-name:hover {
-    color: var(--link);
+    color: var(--band-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.masthead :focus-visible {
+    outline-color: var(--band-ink);
 }
 
 .site-header ul {
@@ -274,14 +295,14 @@ main {
 }
 
 .site-header nav a {
-    color: var(--muted);
+    color: var(--band-muted);
     font-size: 0.9375rem;
     text-decoration: none;
 }
 
 .site-header nav a:hover,
 .site-header nav a[aria-current="page"] {
-    color: var(--ink);
+    color: var(--band-ink);
 }
 
 .site-footer {
@@ -317,8 +338,30 @@ main {
    HOME: the list of essays
 ========================= */
 
+/* The whole preview (title, date, summary) opens the essay: the title link
+   stretches over it, so there is still one link per essay for screen readers. */
+.preview {
+    position: relative;
+}
+
 .preview + .preview {
     margin-top: 2.75rem;
+}
+
+.preview h2 a::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -1rem;
+}
+
+.preview h2 a:focus-visible {
+    outline: none;
+}
+
+.preview:has(h2 a:focus-visible) {
+    outline: 2px solid var(--link);
+    outline-offset: 0.6rem;
+    border-radius: 2px;
 }
 
 .preview h2 {
@@ -331,12 +374,14 @@ main {
 }
 
 .preview h2 a {
-    color: var(--ink);
+    color: var(--title);
     text-decoration: none;
 }
 
-.preview h2 a:hover {
-    color: var(--link);
+.preview:hover h2 a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
 }
 
 .preview .excerpt {
@@ -365,6 +410,11 @@ main {
     line-height: 1.12;
     letter-spacing: -0.02em;
     text-wrap: balance;
+}
+
+/* Essay titles share the red of the home list; Archive, About keep ink. */
+.essay .post-header h1 {
+    color: var(--title);
 }
 
 .prose {
@@ -767,8 +817,12 @@ main {
 ========================= */
 
 @media (max-width: 480px) {
+    .masthead {
+        margin-bottom: 2.25rem;
+    }
+
     .site-header {
-        padding-block: 1.25rem 2.25rem;
+        padding-block: 1.25rem;
     }
 
     .post-nav {
@@ -806,6 +860,14 @@ main {
     .feed-end,
     .skip-link {
         display: none;
+    }
+
+    .masthead {
+        background: none;
+    }
+
+    .site-name {
+        color: #000;
     }
 
     .site-header {

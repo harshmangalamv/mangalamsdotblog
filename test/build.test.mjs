@@ -506,6 +506,21 @@ test("page filenames must be URL-safe", async () => {
   await assert.rejects(build({ root, log: () => {} }), /page filenames must be lowercase/);
 });
 
+test("colours: masthead band, red essay titles, whole preview opens the essay", async () => {
+  const root = await fixture({ "posts_raw/01-01-2026-1.txt": "Title: Lamp\n\nLight." });
+  await build({ root, log: () => {} });
+  const home = await read(root, "index.html");
+  assert.match(home, /<div class="masthead">\s*<header class="site-header">/);
+  // One link per preview, on the title; CSS stretches it over the whole preview.
+  const preview = home.match(/<article class="preview">[\s\S]*?<\/article>/)[0];
+  assert.equal(preview.match(/<a /g).length, 1);
+  assert.match(await read(root, "lamp/index.html"), /<article class="post essay">/);
+  assert.doesNotMatch(await read(root, "archive/index.html"), /class="post essay"/);
+  const css = await fs.readFile(new URL("../css/style.css", import.meta.url), "utf8");
+  assert.match(css, /\.preview h2 a::after \{[^}]*position: absolute;[^}]*inset:/);
+  assert.match(css, /\.preview \{\s*position: relative;/);
+});
+
 test("the real repository builds", async () => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const outDir = await fs.mkdtemp(path.join(root, ".test-dist-"));
