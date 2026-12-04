@@ -90,7 +90,7 @@ ${sidebar(site, path)}
   <footer class="site-footer">
     <p>© ${site.since && site.since < new Date().getUTCFullYear() ? `${site.since}–` : ""}${new Date().getUTCFullYear()} ${e(site.author)}. <a href="/feed.xml">Subscribe with RSS</a></p>
   </footer>
-${scripts.map((src) => `  <script type="module" src="${e(src)}"></script>`).join("\n")}
+${[site.assets.mastheadJs, ...scripts].map((src) => `  <script type="module" src="${e(src)}"></script>`).join("\n")}
 </body>
 </html>
 `;

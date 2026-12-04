@@ -14,13 +14,13 @@ posts_raw/dd-mm-yyyy-N.txt ─┐   (drafts/ too, only with --drafts)
 pages_raw/<name>.txt ───────┤
 slugs.json (URL registry) ──┼─ scripts/build.mjs ─▶ dist/  (gitignored, deployed by CI)
 site.config.json ───────────┤     index.html                  first 10 previews + /js/feed.js
-css/ src/feed.js assets/ ───┘     <slug>/index.html           one per post (+ redirect pages for old slugs)
+css/ src/*.js assets/ ─────┘     <slug>/index.html           one per post (+ redirect pages for old slugs)
                                   archive/ <page>/ 404.html
                                   data/feed.<hash>.<n>.json   preview HTML for pages 2..n
                                   feed.xml sitemap.xml robots.txt CNAME favicon.svg
 ```
 
-Every page is complete HTML, so it works with JS disabled. The only JS is `src/feed.js`, which adds infinite scroll on the home page plus scroll restore on Back.
+Every page is complete HTML, so it works with JS disabled. JS only enhances: `src/feed.js` adds infinite scroll on the home page plus scroll restore on Back; `src/masthead.js` (every page) slims the frozen header once scrolled, hides it while scrolling down and brings it back on scroll up. Without JS the header just stays frozen.
 
 ## Files
 
@@ -38,7 +38,7 @@ Every page is complete HTML, so it works with JS disabled. The only JS is `src/f
 | `scripts/new-post.mjs` / `scripts/publish-draft.mjs` / `scripts/lib/drafts.mjs` | `npm run new` → `drafts/` (gitignored, local only); `npm run publish-draft -- <name> [--keep-date]` → moves into `posts_raw/` dated today, drops `Status:`, updates `Date:` |
 | `test/build.test.mjs` | node:test: markup, parser, slugs, dates, an end-to-end fixture build, and a build of the real repo |
 | `.github/workflows/deploy.yml` | push to master → test → build → commit slugs.json if new → upload → deploy |
-| `css/style.css` | one stylesheet, token-based (`:root` vars; dark values under `prefers-color-scheme`). Essay column (`--measure` 36rem) + sidebar (`--side` 15rem) from 64rem up; one column below that (sidebar after the essay). Header + footer, print styles |
+| `css/style.css` | one stylesheet, token-based (`:root` vars; dark values under `prefers-color-scheme`). Essay column (`--measure` 36rem) + sidebar (`--side` 15rem) from 64rem up; one column below that (sidebar after the essay). Header frozen at the top (`.masthead` sticky; `--masthead-h` feeds `scroll-padding-top`; slim mode swaps padding for margin so the page never jumps) + footer, print styles |
 
 ## Post format
 
@@ -66,7 +66,7 @@ Markup extras: footnotes `[^id]` + `[^id]: …` (strict: missing/unused/duplicat
 - Background "Neel" (pale indigo; a nod to Champaran's indigo and the 1917 satyagraha in Bihar). Day: paper `#eceaf3`, ink `#1b1a2b`, links indigo `#2f3592`. Night (automatic, follows the reader's OS/browser theme): paper `#14142a`, ink `#ebe8f5`, links amber `#e9b765`. All text/link/muted pairs pass WCAG AA.
 - Type: system serif stack (Charter / Sitka Text / Georgia...), no web fonts. Body 17→19px, line-height 1.65, ~65ch measure.
 - Two columns (echoing the old Blogspot layout): sidebar on every page with "Blogs I read" and an archive by year (`<details>`, current post's year open, current post bold; drafts never listed). Content comes from `site.config.json` → `sidebar`. The optional "Hi" intro (`sidebar.intro`) is supported but currently left out at the owner's request. Muted small headings, no boxes.
-- Masthead: a full-width band (`.masthead`, `--band`: deep neel `#22245a` by day, `#0c0c1d` by night) holding the site name in white (`--band-ink`) and the menu in `--band-muted`. Print drops the band.
+- Masthead: a full-width band (`.masthead`, `--band`: deep neel `#22245a` by day, `#0c0c1d` by night) holding the site name in white (`--band-ink`) and the menu in `--band-muted`. It stays frozen at the top; once scrolled it turns slim, hides while scrolling down and returns on scroll up (no motion under `prefers-reduced-motion`; focus inside it always shows it). Print drops the band.
 - Wordmark (site name, top left): 22→28px regular weight, always smaller than essay titles (32→42px bold). Nav links stay 15px.
 - Essay titles are red (`--title`: sindoor `#a8262b` by day, `#f2846f` by night, both AA): the home list and the essay's own h1 (`article.post.essay`). Archive/About/404 headings stay ink.
 - Home previews: the whole preview opens the essay. The title link is stretched over it with `::after` (still one link per essay); hover underlines the title, keyboard focus outlines the preview via `:has()`.

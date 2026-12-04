@@ -29,6 +29,7 @@
     --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
     --text-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.1875rem); /* 17px phone -> 19px desktop */
     --measure: 36rem;
+    --masthead-h: 5.75rem;    /* height of the frozen band (measured ~5.6rem) */
     --gutter: 1.25rem;
     --side: 15rem;      /* second column */
     --side-gap: 4.5rem;
@@ -66,6 +67,8 @@
 html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* Jumps to #headings and footnotes land below the frozen masthead */
+    scroll-padding-top: var(--masthead-h);
 }
 
 body {
@@ -111,7 +114,7 @@ a:focus-visible {
     color: var(--paper);
     font-size: 0.875rem;
     text-decoration: none;
-    z-index: 1;
+    z-index: 3;
 }
 
 .skip-link:focus {
@@ -246,10 +249,20 @@ main {
     border-radius: 2px;
 }
 
-/* The masthead: a full-width band of deep neel, so the site name can be white. */
+/* The masthead: a full-width band of deep neel, so the site name can be white.
+   It stays frozen at the top while the page scrolls. With JS (src/masthead.js)
+   it turns slim once scrolled, hides while scrolling down and returns on the
+   way up. */
 .masthead {
-    margin-bottom: 3.25rem;
+    --pad: 1.75rem;      /* band padding, full */
+    --pad-slim: 0.75rem; /* band padding, slim */
+    --gap: 3.25rem;      /* space between band and page */
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin-bottom: var(--gap);
     background: var(--band);
+    transition: transform 0.25s ease, margin-bottom 0.2s ease;
 }
 
 .site-header {
@@ -258,7 +271,30 @@ main {
     align-items: baseline;
     justify-content: space-between;
     gap: 0.5rem 1.5rem;
-    padding-block: 1.75rem;
+    padding-block: var(--pad);
+    transition: padding-block 0.2s ease;
+}
+
+@media screen {
+    /* The margin grows by what the padding loses, so the page below never jumps */
+    .masthead.is-slim {
+        margin-bottom: calc(var(--gap) + 2 * (var(--pad) - var(--pad-slim)));
+    }
+
+    .masthead.is-slim .site-header {
+        padding-block: var(--pad-slim);
+    }
+
+    .masthead.is-hidden {
+        transform: translateY(-100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .masthead,
+    .site-header {
+        transition: none;
+    }
 }
 
 /* The wordmark: the first thing seen, but always smaller than an essay title
@@ -817,12 +853,14 @@ main {
 ========================= */
 
 @media (max-width: 480px) {
-    .masthead {
-        margin-bottom: 2.25rem;
+    :root {
+        --masthead-h: 4.5rem;
     }
 
-    .site-header {
-        padding-block: 1.25rem;
+    .masthead {
+        --pad: 1.25rem;
+        --pad-slim: 0.5rem;
+        --gap: 2.25rem;
     }
 
     .post-nav {
@@ -863,6 +901,7 @@ main {
     }
 
     .masthead {
+        position: static;
         background: none;
     }
 

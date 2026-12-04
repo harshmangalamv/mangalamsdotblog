@@ -219,6 +219,7 @@ async function fixture(files) {
     "css/style.css": "body{}",
     "src/feed.js": "// js",
     "src/contact.js": "// js",
+    "src/masthead.js": "// js",
     CNAME: "t.blog\n",
     "pages_raw/about.txt": "Title: About\n\nHi.",
   };
@@ -530,5 +531,14 @@ test("the real repository builds", async () => {
   } finally {
     await fs.rm(outDir, { recursive: true, force: true });
     await fs.writeFile(path.join(root, "slugs.json"), registry); // tests never modify the repo
+  }
+});
+
+test("every page loads the masthead script, fingerprinted", async () => {
+  const root = await fixture({ "posts_raw/01-01-2026-1.txt": "Title: One\n\nHi." });
+  await build({ root, log: () => {} });
+  assert.ok(await has(root, "js/masthead.js"));
+  for (const rel of ["index.html", "one/index.html", "archive/index.html", "about/index.html", "404.html"]) {
+    assert.match(await read(root, rel), /<script type="module" src="\/js\/masthead\.js\?v=[0-9a-f]+"><\/script>/, rel);
   }
 });

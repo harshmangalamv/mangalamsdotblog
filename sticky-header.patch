@@ -1,0 +1,63 @@
+diff --git a/css/style.css b/css/style.css
+index 8abf62b..7a2663d 100644
+--- a/css/style.css
++++ b/css/style.css
+@@ -29,6 +29,7 @@
+     --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+     --text-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.1875rem); /* 17px phone -> 19px desktop */
+     --measure: 36rem;
++    --masthead-h: 5.75rem;    /* height of the frozen band (measured ~5.6rem) */
+     --gutter: 1.25rem;
+     --side: 15rem;      /* second column */
+     --side-gap: 4.5rem;
+@@ -66,6 +67,8 @@
+ html {
+     -webkit-text-size-adjust: 100%;
+     text-size-adjust: 100%;
++    /* Jumps to #headings and footnotes land below the frozen masthead */
++    scroll-padding-top: var(--masthead-h);
+ }
+ 
+ body {
+@@ -111,7 +114,7 @@ a:focus-visible {
+     color: var(--paper);
+     font-size: 0.875rem;
+     text-decoration: none;
+-    z-index: 1;
++    z-index: 3;
+ }
+ 
+ .skip-link:focus {
+@@ -246,8 +249,12 @@ main {
+     border-radius: 2px;
+ }
+ 
+-/* The masthead: a full-width band of deep neel, so the site name can be white. */
++/* The masthead: a full-width band of deep neel, so the site name can be white.
++   It stays frozen at the top while the page scrolls. */
+ .masthead {
++    position: sticky;
++    top: 0;
++    z-index: 2;
+     margin-bottom: 3.25rem;
+     background: var(--band);
+ }
+@@ -817,6 +824,10 @@ main {
+ ========================= */
+ 
+ @media (max-width: 480px) {
++    :root {
++        --masthead-h: 4.5rem;
++    }
++
+     .masthead {
+         margin-bottom: 2.25rem;
+     }
+@@ -863,6 +874,7 @@ main {
+     }
+ 
+     .masthead {
++        position: static;
+         background: none;
+     }
+ 

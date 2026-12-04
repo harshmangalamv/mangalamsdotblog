@@ -96,13 +96,16 @@ export async function build({ root = process.cwd(), outDir = path.join(root, "di
   const css = await fs.readFile(path.join(root, "css", "style.css"));
   const feedJs = await fs.readFile(path.join(root, "src", "feed.js"));
   const contactJs = await fs.readFile(path.join(root, "src", "contact.js"));
+  const mastheadJs = await fs.readFile(path.join(root, "src", "masthead.js"));
   await writeFile(resolvedOut, "css/style.css", css);
   await writeFile(resolvedOut, "js/feed.js", feedJs);
   await writeFile(resolvedOut, "js/contact.js", contactJs);
+  await writeFile(resolvedOut, "js/masthead.js", mastheadJs);
   site.assets = {
     css: `/css/style.css?v=${hash(css)}`,
     feedJs: `/js/feed.js?v=${hash(feedJs)}`,
     contactJs: `/js/contact.js?v=${hash(contactJs)}`,
+    mastheadJs: `/js/masthead.js?v=${hash(mastheadJs)}`,
   };
   if (await exists(path.join(root, "assets"))) {
     await fs.cp(path.join(root, "assets"), path.join(resolvedOut, "assets"), { recursive: true });

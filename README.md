@@ -126,7 +126,8 @@ examples/         reference essay using every feature (never built)
 pages_raw/        standalone pages (about)
 assets/           images and files, served at /assets/
 css/style.css     the only stylesheet
-src/feed.js       the only client script (home page infinite scroll)
+src/              client scripts: feed.js (home page infinite scroll),
+                  masthead.js (slim/hide the frozen header), contact.js (email reveal)
 scripts/          build.mjs, serve.mjs, new-post.mjs, lib/
 test/             node:test suite
 slugs.json        URL registry: post id -> [current slug, old slugs...]
