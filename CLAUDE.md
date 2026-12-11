@@ -74,6 +74,7 @@ Markup extras: footnotes `[^id]` + `[^id]: …` (strict: missing/unused/duplicat
 - Section headings get ids and link to themselves; links/footnotes inside headings are rejected by the build.
 - Footnotes, contents and the series box are muted, small, and use hairline rules, never an accent colour.
 - Reading time shows only for essays of 3+ minutes (230 wpm).
+- Comments (giscus, threads in this repo's GitHub Discussions, readers sign in with GitHub): a muted "Comments" section after the post nav on published essays only. Off until `site.config.json` → `comments.categoryId` is set; the build fails if it is set but another field is empty. Threads are keyed by post id (`data-mapping="specific"`), not slug, so they survive URL moves. The only third-party script on the site; lazy-loaded.
 
 ## Search engines
 

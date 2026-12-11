@@ -522,6 +522,36 @@ test("colours: masthead band, red essay titles, whole preview opens the essay", 
   assert.match(css, /\.preview \{\s*position: relative;/);
 });
 
+test("comments: giscus on published essays only, keyed to the post id, off until configured", async () => {
+  const giscus = { repo: "o/r", repoId: "R_1", category: "Announcements", categoryId: "DIC_1" };
+  const files = {
+    "posts_raw/01-01-2026-1.txt": "Title: One\n\nHi.",
+    "drafts/02-01-2026-1.txt": "Title: Draft\nStatus: draft\n\nHi.",
+  };
+  const off = await fixture(files);
+  await build({ root: off, log: () => {} });
+  assert.doesNotMatch(await read(off, "one/index.html"), /giscus/);
+
+  const on = await fixture({
+    ...files,
+    "site.config.json": JSON.stringify({ title: "t.blog", url: "https://t.blog/", author: "A", description: "D", comments: giscus }),
+  });
+  await build({ root: on, drafts: true, log: () => {} });
+  const html = await read(on, "one/index.html");
+  assert.match(html, /<section class="comments" aria-labelledby="comments-label">/);
+  assert.match(html, /src="https:\/\/giscus\.app\/client\.js"/);
+  assert.match(html, /data-mapping="specific" data-term="01-01-2026-1"/);
+  assert.match(html, /data-category-id="DIC_1"/);
+  assert.doesNotMatch(await read(on, "draft/index.html"), /giscus/);
+  assert.doesNotMatch(await read(on, "index.html"), /giscus/);
+  assert.doesNotMatch(await read(on, "about/index.html"), /giscus/);
+
+  const broken = await fixture({
+    "site.config.json": JSON.stringify({ title: "t.blog", url: "https://t.blog/", author: "A", description: "D", comments: { ...giscus, repoId: "" } }),
+  });
+  await assert.rejects(build({ root: broken, log: () => {} }), /comments\.repoId is missing/);
+});
+
 test("the real repository builds", async () => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const outDir = await fs.mkdtemp(path.join(root, ".test-dist-"));

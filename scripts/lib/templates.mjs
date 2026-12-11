@@ -129,7 +129,38 @@ function contents(post) {
   return `\n  <nav class="toc" aria-labelledby="toc-label"><h2 id="toc-label">Contents</h2><ol>${items}</ol></nav>`;
 }
 
-export function postBody(post, { older, newer }) {
+// Reader comments, through giscus (threads live in GitHub Discussions on the blog's repo).
+// Off until site.config.json -> comments.categoryId is set. Each thread is keyed to the
+// post id, not the slug, so comments stay with an essay even if its URL ever moves.
+export function comments(site, post) {
+  const c = site.comments;
+  if (!c?.categoryId || post.draft) return "";
+  const attrs = {
+    src: "https://giscus.app/client.js",
+    "data-repo": c.repo,
+    "data-repo-id": c.repoId,
+    "data-category": c.category,
+    "data-category-id": c.categoryId,
+    "data-mapping": "specific",
+    "data-term": post.id,
+    "data-strict": "1",
+    "data-reactions-enabled": "1",
+    "data-emit-metadata": "0",
+    "data-input-position": "bottom",
+    "data-theme": "preferred_color_scheme",
+    "data-lang": site.language || "en",
+    "data-loading": "lazy",
+    crossorigin: "anonymous",
+  };
+  const tag = Object.entries(attrs).map(([k, v]) => `${k}="${e(v)}"`).join(" ");
+  return `\n<section class="comments" aria-labelledby="comments-label">
+  <h2 id="comments-label">Comments</h2>
+  <script ${tag} async></script>
+  <noscript><p>Comments need JavaScript.</p></noscript>
+</section>`;
+}
+
+export function postBody(post, { older, newer }, site = {}) {
   const draft = post.draft ? `<p class="draft-banner">Draft. Only visible in local preview.</p>\n` : "";
   const cell = (p, cls, label, rel) =>
     p
@@ -147,7 +178,7 @@ export function postBody(post, { older, newer }) {
 ${post.content}
   </div>
 ${seriesNav(post)}
-</article>${nav}`;
+</article>${nav}${comments(site, post)}`;
 }
 
 export function homeBody(firstPageHtml, feed, site) {

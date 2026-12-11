@@ -770,6 +770,25 @@ main {
     color: var(--link);
 }
 
+/* Reader comments (giscus), after the essay and its navigation */
+.comments {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+}
+
+.comments h2 {
+    margin: 0 0 1rem 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    font-weight: 400;
+}
+
+.comments noscript p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
 /* =========================
    ARCHIVE
 ========================= */

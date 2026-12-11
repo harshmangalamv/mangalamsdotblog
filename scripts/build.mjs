@@ -44,6 +44,7 @@ export async function build({ root = process.cwd(), outDir = path.join(root, "di
   const config = await readJson(path.join(root, "site.config.json"), null);
   if (!config) throw new Error("site.config.json is missing.");
   const site = { language: "en", pageSize: 10, feedSize: 20, ...config, url: config.url.replace(/\/+$/, "") };
+  checkComments(site.comments);
 
   // ---- content ---------------------------------------------------------
   const all = await readPosts(root, { drafts });
@@ -159,7 +160,7 @@ export async function build({ root = process.cwd(), outDir = path.join(root, "di
       date: post.date,
       noindex: post.draft,
       structured: post.draft ? [] : [seo.blogPosting(site, post)],
-      body: t.postBody(post, { older: post.older, newer: post.newer }),
+      body: t.postBody(post, { older: post.older, newer: post.newer }, site),
     });
     await writeFile(resolvedOut, `${post.slug}/index.html`, html);
     for (const alias of post.aliases) {
@@ -262,4 +263,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.error(known ? `\nBuild failed:\n${err.message}\n` : err);
     process.exit(1);
   });
+}
+
+// Comments are off until categoryId is filled in; once it is, every other field must be too.
+function checkComments(c) {
+  if (!c?.categoryId) return;
+  for (const key of ["repo", "repoId", "category", "categoryId"]) {
+    if (typeof c[key] !== "string" || !c[key].trim()) {
+      throw new Error(`site.config.json: comments.${key} is missing. Copy it from https://giscus.app, or clear comments.categoryId to turn comments off.`);
+    }
+  }
+  if (!/^[\w.-]+\/[\w.-]+$/.test(c.repo)) throw new Error(`site.config.json: comments.repo must look like owner/name, got "${c.repo}".`);
 }
