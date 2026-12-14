@@ -60,13 +60,13 @@ Markup extras: footnotes `[^id]` + `[^id]: …` (strict: missing/unused/duplicat
 8. **Content control**: essays are © all rights reserved (LICENSE); AI training crawlers fully disallowed, AI answer/user fetchers limited to `/`, `/archive/`, `/about/` (config → robots.txt); TDM opt-out via `/.well-known/tdmrep.json` (workflow uploads hidden files) + meta. Don't loosen without the owner asking.
 9. Reserved top-level names: archive, assets, css, data, js, feed, rss, atom, page, tag, tags, search, 404, index, plus every `pages_raw` name.
 
-## Design system ("ink by day, lamplight by night")
+## Design system ("ink by day, indigo by night")
 
 - No logo yet (one is being designed). `MARK` in templates.mjs is the empty slot beside the site name; `favicon.svg` is a placeholder "m". Essays end in plain space. Don't add decoration.
-- Background "Neel" (pale indigo; a nod to Champaran's indigo and the 1917 satyagraha in Bihar). Day: paper `#eceaf3`, ink `#1b1a2b`, links indigo `#2f3592`. Night (automatic, follows the reader's OS/browser theme): paper `#14142a`, ink `#ebe8f5`, links amber `#e9b765`. All text/link/muted pairs pass WCAG AA.
+- Background "Neel" (pale indigo; a nod to Champaran's indigo and the 1917 satyagraha in Bihar). Day: paper `#fafafc` (near white), ink `#1e1b3a`, links indigo `#4f46e5`. Night (automatic, follows the reader's OS/browser theme): paper `#14142a`, ink `#e7e6f3`, links periwinkle `#a5b4fc`. All text/link/muted pairs pass WCAG AA.
 - Type: system serif stack (Charter / Sitka Text / Georgia...), no web fonts. Body 17→19px, line-height 1.65, ~65ch measure.
 - Two columns (echoing the old Blogspot layout): sidebar on every page with "Blogs I read" and an archive by year (`<details>`, current post's year open, current post bold; drafts never listed). Content comes from `site.config.json` → `sidebar`. The optional "Hi" intro (`sidebar.intro`) is supported but currently left out at the owner's request. Muted small headings, no boxes.
-- Masthead: a full-width band (`.masthead`, `--band`: deep neel `#22245a` by day, `#0c0c1d` by night) holding the site name in white (`--band-ink`) and the menu in `--band-muted`. It stays frozen at the top; once scrolled it turns slim, hides while scrolling down and returns on scroll up (no motion under `prefers-reduced-motion`; focus inside it always shows it). Print drops the band.
+- Masthead: a full-width band (`.masthead`, `--band`: deep indigo `#1e1b4b` by day, `#0c0c1d` by night) holding the site name in white (`--band-ink`) and the menu in `--band-muted`. It stays frozen at the top; once scrolled it turns slim, hides while scrolling down and returns on scroll up (no motion under `prefers-reduced-motion`; focus inside it always shows it). Print drops the band.
 - Wordmark (site name, top left): 22→28px regular weight, always smaller than essay titles (32→42px bold). Nav links stay 15px.
 - Essay titles are red (`--title`: sindoor `#a8262b` by day, `#f2846f` by night, both AA): the home list and the essay's own h1 (`article.post.essay`). Archive/About/404 headings stay ink.
 - Home previews: the whole preview opens the essay. The title link is stretched over it with `::after` (still one link per essay); hover underlines the title, keyboard focus outlines the preview via `:has()`.

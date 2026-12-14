@@ -1,5 +1,5 @@
 /* mangalams.blog
-   Ink by day, lamplight by night. One reading column and system serif type,
+   Ink by day, indigo by night. One reading column and system serif type,
    so nothing has to download before you can read. */
 
 /* =========================
@@ -9,20 +9,20 @@
 :root {
     color-scheme: light dark;
 
-    /* Day: Neel, a faint indigo wash (indigo: Champaran, Bihar, 1917) */
-    --paper: #eceaf3;
-    --ink: #1b1a2b;
-    --body: #2b2a3b;
-    --muted: #625f75;
-    --rule: #d6d3e3;
-    --link: #2f3592;
-    --link-line: #a9abd6;
-    --selection: #f3dfb6;
-    --code-bg: #e1deec;
+    /* Day: Neel, near-white paper with indigo ink and links (indigo: Champaran, Bihar, 1917) */
+    --paper: #fafafc;
+    --ink: #1e1b3a;
+    --body: #2d2a4a;
+    --muted: #5e5b7a;
+    --rule: #e3e2ee;
+    --link: #4f46e5;
+    --link-line: #c3c0f5;
+    --selection: #e0e7ff;
+    --code-bg: #f0eff7;
     --title: #a8262b;         /* sindoor red: essay titles */
-    --band: #22245a;          /* the masthead: deep neel */
+    --band: #1e1b4b;          /* the masthead: deep indigo */
     --band-ink: #ffffff;      /* the site name on the band */
-    --band-muted: #c7c5e6;    /* menu links on the band */
+    --band-muted: #c7d2fe;    /* menu links on the band */
 
     /* Type: the best reading serif each platform already has */
     --serif: Charter, "Bitstream Charter", "Sitka Text", "Iowan Old Style", Cambria, Georgia, serif;
@@ -37,20 +37,20 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        /* Night: deep indigo, links glow like lamplight */
+        /* Night: deep indigo, links a soft periwinkle */
         --paper: #14142a;
-        --ink: #ebe8f5;
-        --body: #d3d0e2;
-        --muted: #9895b2;
-        --rule: #2b2a48;
-        --link: #e9b765;
-        --link-line: #6b5a3b;
-        --selection: #4a3c22;
-        --code-bg: #1f1e3a;
+        --ink: #e7e6f3;
+        --body: #cfcde3;
+        --muted: #9997b8;
+        --rule: #2a2a48;
+        --link: #a5b4fc;
+        --link-line: #4a5196;
+        --selection: #2f3470;
+        --code-bg: #1e1e3a;
         --title: #f2846f;
         --band: #0c0c1d;
         --band-ink: #ffffff;
-        --band-muted: #a9a6c8;
+        --band-muted: #b4b9e6;
     }
 }
 
