@@ -41,6 +41,7 @@ Description: One or two sentences for search results and link previews.
 | `Date:` | no | Must match the filename date if you include it. |
 | `Status: draft` | rarely | Keeps a file in `posts_raw/` off the site. Not needed in `drafts/`. |
 | `Series:` | for a series | Essays with exactly the same series name are linked as Part 1, Part 2, … in date order. |
+| `Comments: on` | when you want comments | Shows a comments section under this essay (readers sign in with GitHub; threads live in the repo's Discussions). Leave it out and the essay has none. |
 | `Slug:` | recommended for series | A short, permanent URL. Set it before the first publish; changing it later leaves a redirect behind. |
 | `Description:` | for long essays | What Google, WhatsApp and LinkedIn show. Without it, the opening lines are used. |
 

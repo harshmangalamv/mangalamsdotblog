@@ -27,7 +27,7 @@ Second paragraph.
 ```
 
 - **Filename** `dd-mm-yyyy-N.txt` (N = 1, 2, 3… for that day). The filename date is the post's date. `Date:` is optional, and if present must match the filename.
-- **Headers** (before the first blank line): `Title:` (required), `Date:`, `Status: draft` (left out of the published site), `Slug:` (custom URL), `Description:` (custom summary for search engines and link previews), `Series:` (links essays with the same series name as Part 1, 2, …).
+- **Headers** (before the first blank line): `Title:` (required), `Date:`, `Status: draft` (left out of the published site), `Slug:` (custom URL), `Description:` (custom summary for search engines and link previews), `Series:` (links essays with the same series name as Part 1, 2, …), `Comments: on` (shows reader comments under that essay).
 - **Drafts** live in `drafts/`, which is gitignored, so unfinished writing never reaches GitHub. `npm run publish-draft` moves a draft into `posts_raw/`; then `npm run build`, commit `posts_raw/` and `slugs.json`, and push. `Status: draft` still works as a safety net for a file in `posts_raw/`.
 
 ### Formatting

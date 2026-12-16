@@ -11,7 +11,7 @@ export class ContentError extends Error {}
 
 const POST_FILENAME = /^(\d{2})-(\d{2})-(\d{4})-(\d+)\.(txt|md)$/i;
 const HEADER_LINE = /^([A-Za-z][A-Za-z-]*)\s*:\s*(.*)$/;
-const POST_KEYS = new Set(["title", "date", "slug", "status", "description", "series"]);
+const POST_KEYS = new Set(["title", "date", "slug", "status", "description", "series", "comments"]);
 const PAGE_KEYS = new Set(["title", "description"]);
 const STATUSES = new Set(["published", "draft"]);
 
@@ -80,6 +80,9 @@ export function parsePost(text, filename) {
     throw new ContentError(`${filename}: "Slug: ${header.slug}" must be lowercase a-z, 0-9 and single hyphens.`);
   }
 
+  const comments = (header.comments || "off").toLowerCase();
+  if (comments !== "on" && comments !== "off") throw new ContentError(`${filename}: "Comments:" must be "on" or "off".`);
+
   const content = render(body, filename);
   if (!content.trim()) throw new ContentError(`${filename}: the body is empty.`);
 
@@ -92,6 +95,7 @@ export function parsePost(text, filename) {
     draft: status === "draft",
     description: header.description || null,
     series: header.series || null,
+    comments: comments === "on",
     content,
     text: htmlToText(content),
   };

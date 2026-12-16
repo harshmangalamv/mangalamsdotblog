@@ -43,7 +43,7 @@ Every page is complete HTML, so it works with JS disabled. JS only enhances: `sr
 ## Post format
 
 Filename `dd-mm-yyyy-N.txt`. The filename date is the source of truth. Header lines `Key: value` run until the first blank line or the first line that is not a `Key:` line.
-Keys: `Title` (required), `Date` (optional, must equal the filename date), `Status` (`published`|`draft`), `Slug`, `Description`, `Series`. Unknown keys fail the build.
+Keys: `Title` (required), `Date` (optional, must equal the filename date), `Status` (`published`|`draft`), `Slug`, `Description`, `Series`, `Comments` (`on`|`off`, default off). Unknown keys fail the build.
 Body syntax: README.md › Formatting. Writer-facing guide: WRITING.md. Example of every feature: `examples/long-essay.txt` (never built; a test keeps it valid).
 Drafts: `drafts/` is gitignored and read only by `build --drafts`; a broken draft can't block a deploy. Never commit drafts; never add `drafts/` back to git.
 Markup extras: footnotes `[^id]` + `[^id]: …` (strict: missing/unused/duplicate fail), pipe tables (strict cell counts), `<!-- comments -->` stripped. Series = posts sharing a `Series:` name, ordered by date. Contents list when a post has ≥4 `##`. Page-owned ids (main, notes, series, toc-label, …) are reserved from heading ids.
@@ -74,7 +74,7 @@ Markup extras: footnotes `[^id]` + `[^id]: …` (strict: missing/unused/duplicat
 - Section headings get ids and link to themselves; links/footnotes inside headings are rejected by the build.
 - Footnotes, contents and the series box are muted, small, and use hairline rules, never an accent colour.
 - Reading time shows only for essays of 3+ minutes (230 wpm).
-- Comments (giscus, threads in this repo's GitHub Discussions, readers sign in with GitHub): a muted "Comments" section after the post nav on published essays only. Off until `site.config.json` → `comments.categoryId` is set; the build fails if it is set but another field is empty. Threads are keyed by post id (`data-mapping="specific"`), not slug, so they survive URL moves. The only third-party script on the site; lazy-loaded.
+- Comments (giscus, threads in this repo's GitHub Discussions, readers sign in with GitHub): a muted "Comments" section after the post nav, only on published essays with a `Comments: on` header (the owner opts in per essay). Off everywhere until `site.config.json` → `comments.categoryId` is set; the build fails if it is set but another field is empty. Threads are keyed by post id (`data-mapping="specific"`), not slug, so they survive URL moves. The only third-party script on the site; lazy-loaded.
 
 ## Search engines
 

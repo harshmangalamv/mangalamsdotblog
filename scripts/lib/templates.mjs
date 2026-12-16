@@ -130,11 +130,12 @@ function contents(post) {
 }
 
 // Reader comments, through giscus (threads live in GitHub Discussions on the blog's repo).
-// Off until site.config.json -> comments.categoryId is set. Each thread is keyed to the
+// Off until site.config.json -> comments.categoryId is set, and then only on posts
+// with a "Comments: on" header (the owner picks which essays take comments). Each thread is keyed to the
 // post id, not the slug, so comments stay with an essay even if its URL ever moves.
 export function comments(site, post) {
   const c = site.comments;
-  if (!c?.categoryId || post.draft) return "";
+  if (!c?.categoryId || !post.comments || post.draft) return "";
   const attrs = {
     src: "https://giscus.app/client.js",
     "data-repo": c.repo,

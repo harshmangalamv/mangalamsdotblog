@@ -522,11 +522,12 @@ test("colours: masthead band, red essay titles, whole preview opens the essay", 
   assert.match(css, /\.preview \{\s*position: relative;/);
 });
 
-test("comments: giscus on published essays only, keyed to the post id, off until configured", async () => {
+test("comments: giscus only on published essays with Comments: on, keyed to the post id, off until configured", async () => {
   const giscus = { repo: "o/r", repoId: "R_1", category: "Announcements", categoryId: "DIC_1" };
   const files = {
-    "posts_raw/01-01-2026-1.txt": "Title: One\n\nHi.",
-    "drafts/02-01-2026-1.txt": "Title: Draft\nStatus: draft\n\nHi.",
+    "posts_raw/01-01-2026-1.txt": "Title: One\nComments: on\n\nHi.",
+    "posts_raw/03-01-2026-1.txt": "Title: Quiet\n\nHi.",
+    "drafts/02-01-2026-1.txt": "Title: Draft\nStatus: draft\nComments: on\n\nHi.",
   };
   const off = await fixture(files);
   await build({ root: off, log: () => {} });
@@ -543,6 +544,7 @@ test("comments: giscus on published essays only, keyed to the post id, off until
   assert.match(html, /data-mapping="specific" data-term="01-01-2026-1"/);
   assert.match(html, /data-category-id="DIC_1"/);
   assert.doesNotMatch(await read(on, "draft/index.html"), /giscus/);
+  assert.doesNotMatch(await read(on, "quiet/index.html"), /giscus/);
   assert.doesNotMatch(await read(on, "index.html"), /giscus/);
   assert.doesNotMatch(await read(on, "about/index.html"), /giscus/);
 
@@ -550,6 +552,9 @@ test("comments: giscus on published essays only, keyed to the post id, off until
     "site.config.json": JSON.stringify({ title: "t.blog", url: "https://t.blog/", author: "A", description: "D", comments: { ...giscus, repoId: "" } }),
   });
   await assert.rejects(build({ root: broken, log: () => {} }), /comments\.repoId is missing/);
+
+  const typo = await fixture({ "posts_raw/01-01-2026-1.txt": "Title: One\nComments: yes\n\nHi." });
+  await assert.rejects(build({ root: typo, log: () => {} }), /"Comments:" must be "on" or "off"/);
 });
 
 test("the real repository builds", async () => {

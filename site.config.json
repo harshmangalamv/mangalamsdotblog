@@ -70,10 +70,10 @@
     ]
   },
   "comments": {
-    "_comment": "Reader comments via giscus (GitHub Discussions on this repo). Off while categoryId is empty. Get the ids from https://giscus.app after enabling Discussions and installing the giscus app.",
+    "_comment": "Reader comments via giscus (GitHub Discussions on this repo). Off while categoryId is empty; even then, only posts with a 'Comments: on' header show comments. Get the ids from https://giscus.app after enabling Discussions and installing the giscus app.",
     "repo": "harshmangalamv/mangalamsdotblog",
     "repoId": "R_kgDORVq41Q",
-    "category": "Announcements",
-    "categoryId": ""
+    "category": "General",
+    "categoryId": "DIC_kwDORVq41c4DNpuE"
   }
 }
